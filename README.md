@@ -50,6 +50,7 @@ scripts/power_watch.sh       flushed power/thermal logger (survives a reset)
 scripts/infer_quad.sh        ollama layer-split launcher
 scripts/infer_nccl.sh        llama.cpp 4-card tensor-parallel launcher
 scripts/build_nccl_llama.sh  cross-build recipe (see BUILD.md)
+neurotop-quadcard/           bundled NeuroTop variant with live link-rate row
 results/                     verification and test logs
 ```
 
