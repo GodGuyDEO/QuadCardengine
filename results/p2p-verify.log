@@ -1,0 +1,38 @@
+QuadCardengine P2P verification (driver API v2, no toolkit)
+  GPU0 = NVIDIA TITAN X (Pascal) (12182.8 MiB)
+  GPU1 = NVIDIA TITAN X (Pascal) (12179.9 MiB)
+  GPU2 = NVIDIA TITAN X (Pascal) (12182.8 MiB)
+  GPU3 = NVIDIA TITAN X (Pascal) (12182.8 MiB)
+
+Peer capability (cudaDeviceCanAccessPeer equivalent):
+     GPU0 GPU1 GPU2 GPU3
+GPU0   X   1   1   1 
+GPU1   1   X   1   1 
+GPU2   1   1   X   1 
+GPU3   1   1   1   X 
+
+Enabling peer access on all capable directed pairs...
+done
+
+Allocating 64 MiB per GPU...
+  GPU0: 11874/12183 MiB free, buffer 0x7f90c6000000
+  GPU1: 11845/12180 MiB free, buffer 0x7f90c2000000
+  GPU2: 12038/12183 MiB free, buffer 0x7f90be000000
+  GPU3: 12038/12183 MiB free, buffer 0x7f90ba000000
+
+Byte-exact peer copies (unique pattern per source card):
+  GPU0 -> GPU1 : BYTE-EXACT
+  GPU0 -> GPU2 : BYTE-EXACT
+  GPU0 -> GPU3 : BYTE-EXACT
+  GPU1 -> GPU0 : BYTE-EXACT
+  GPU1 -> GPU2 : BYTE-EXACT
+  GPU1 -> GPU3 : BYTE-EXACT
+  GPU2 -> GPU0 : BYTE-EXACT
+  GPU2 -> GPU1 : BYTE-EXACT
+  GPU2 -> GPU3 : BYTE-EXACT
+  GPU3 -> GPU0 : BYTE-EXACT
+  GPU3 -> GPU1 : BYTE-EXACT
+  GPU3 -> GPU2 : BYTE-EXACT
+
+12 transfers x 64 MiB = 0.75 GiB in 0.7s
+RESULT PASS

@@ -1,0 +1,151 @@
+=== 4-GPU tensor parallel smoke ===
+
+
+Loading model... |-\|/-\|/-\|/-\|host:121161:121200 [3] NCCL INFO cudaDriverVersion 12040
+host:121161:121200 [3] NCCL INFO Bootstrap : Using eno1:192.0.2.10<0>
+host:121161:121200 [3] NCCL INFO NCCL version 2.22.3+cuda12.1
+/-host:121161:121298 [3] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. Using internal network plugin.
+host:121161:121298 [3] NCCL INFO Failed to open libibverbs.so[.1]
+host:121161:121298 [3] NCCL INFO NET/Socket : Using [0]eno1:192.0.2.10<0> [1]wlan0:192.0.2.11<0>
+host:121161:121298 [3] NCCL INFO Using network Socket
+host:121161:121296 [1] NCCL INFO Using network Socket
+host:121161:121295 [0] NCCL INFO Using network Socket
+host:121161:121297 [2] NCCL INFO Using network Socket
+\host:121161:121295 [0] NCCL INFO ncclCommInitRank comm 0x7fdf24c5ec70 rank 0 nranks 4 cudaDev 0 nvmlDev 0 busId 1000 commId 0x2331851ad90c5b6 - Init START
+host:121161:121297 [2] NCCL INFO ncclCommInitRank comm 0x7fdf24992ea0 rank 2 nranks 4 cudaDev 2 nvmlDev 2 busId 3000 commId 0x2331851ad90c5b6 - Init START
+host:121161:121298 [3] NCCL INFO ncclCommInitRank comm 0x7fdf249c8830 rank 3 nranks 4 cudaDev 3 nvmlDev 3 busId 4000 commId 0x2331851ad90c5b6 - Init START
+host:121161:121296 [1] NCCL INFO ncclCommInitRank comm 0x7fdf24c94600 rank 1 nranks 4 cudaDev 1 nvmlDev 1 busId 2000 commId 0x2331851ad90c5b6 - Init START
+host:121161:121296 [1] NCCL INFO NCCL_P2P_LEVEL set by environment to PHB
+host:121161:121295 [0] NCCL INFO NVLS multicast support is not available on dev 0
+host:121161:121296 [1] NCCL INFO NVLS multicast support is not available on dev 1
+host:121161:121297 [2] NCCL INFO NVLS multicast support is not available on dev 2
+host:121161:121298 [3] NCCL INFO NVLS multicast support is not available on dev 3
+host:121161:121298 [3] NCCL INFO comm 0x7fdf249c8830 rank 3 nRanks 4 nNodes 1 localRanks 4 localRank 3 MNNVL 0
+host:121161:121296 [1] NCCL INFO comm 0x7fdf24c94600 rank 1 nRanks 4 nNodes 1 localRanks 4 localRank 1 MNNVL 0
+host:121161:121297 [2] NCCL INFO comm 0x7fdf24992ea0 rank 2 nRanks 4 nNodes 1 localRanks 4 localRank 2 MNNVL 0
+host:121161:121298 [3] NCCL INFO Trees [0] -1/-1/-1->3->2 [1] -1/-1/-1->3->2
+host:121161:121298 [3] NCCL INFO P2P Chunksize set to 131072
+host:121161:121295 [0] NCCL INFO comm 0x7fdf24c5ec70 rank 0 nRanks 4 nNodes 1 localRanks 4 localRank 0 MNNVL 0
+host:121161:121296 [1] NCCL INFO Trees [0] 2/-1/-1->1->0 [1] 2/-1/-1->1->0
+host:121161:121296 [1] NCCL INFO P2P Chunksize set to 131072
+host:121161:121297 [2] NCCL INFO Trees [0] 3/-1/-1->2->1 [1] 3/-1/-1->2->1
+host:121161:121297 [2] NCCL INFO P2P Chunksize set to 131072
+host:121161:121295 [0] NCCL INFO Channel 00/02 :    0   1   2   3
+host:121161:121295 [0] NCCL INFO Channel 01/02 :    0   1   2   3
+host:121161:121295 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1
+host:121161:121295 [0] NCCL INFO P2P Chunksize set to 131072
+host:121161:121298 [3] NCCL INFO Channel 00/0 : 3[3] -> 0[0] via P2P/direct pointer
+host:121161:121297 [2] NCCL INFO Channel 00/0 : 2[2] -> 3[3] via P2P/direct pointer
+host:121161:121295 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/direct pointer
+host:121161:121296 [1] NCCL INFO Channel 00/0 : 1[1] -> 2[2] via P2P/direct pointer
+host:121161:121298 [3] NCCL INFO Channel 01/0 : 3[3] -> 0[0] via P2P/direct pointer
+host:121161:121297 [2] NCCL INFO Channel 01/0 : 2[2] -> 3[3] via P2P/direct pointer
+host:121161:121295 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/direct pointer
+host:121161:121296 [1] NCCL INFO Channel 01/0 : 1[1] -> 2[2] via P2P/direct pointer
+host:121161:121298 [3] NCCL INFO Connected all rings
+host:121161:121298 [3] NCCL INFO Channel 00/0 : 3[3] -> 2[2] via P2P/direct pointer
+host:121161:121297 [2] NCCL INFO Connected all rings
+host:121161:121295 [0] NCCL INFO Connected all rings
+host:121161:121296 [1] NCCL INFO Connected all rings
+host:121161:121298 [3] NCCL INFO Channel 01/0 : 3[3] -> 2[2] via P2P/direct pointer
+host:121161:121297 [2] NCCL INFO Channel 00/0 : 2[2] -> 1[1] via P2P/direct pointer
+host:121161:121296 [1] NCCL INFO Channel 00/0 : 1[1] -> 0[0] via P2P/direct pointer
+host:121161:121297 [2] NCCL INFO Channel 01/0 : 2[2] -> 1[1] via P2P/direct pointer
+host:121161:121296 [1] NCCL INFO Channel 01/0 : 1[1] -> 0[0] via P2P/direct pointer
+host:121161:121298 [3] NCCL INFO Connected all trees
+host:121161:121295 [0] NCCL INFO Connected all trees
+host:121161:121297 [2] NCCL INFO Connected all trees
+host:121161:121296 [1] NCCL INFO Connected all trees
+host:121161:121295 [0] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+host:121161:121295 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+host:121161:121297 [2] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+host:121161:121297 [2] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+host:121161:121295 [0] NCCL INFO CC Off, Multi-GPU CC Off, workFifoBytes 1048576
+host:121161:121296 [1] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+host:121161:121296 [1] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+host:121161:121298 [3] NCCL INFO threadThresholds 8/8/64 | 32/8/64 | 512 | 512
+host:121161:121298 [3] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+host:121161:121297 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so libnccl-net.so. Using internal tuner plugin.
+host:121161:121297 [2] NCCL INFO ncclCommInitRank comm 0x7fdf24992ea0 rank 2 nranks 4 cudaDev 2 nvmlDev 2 busId 3000 commId 0x2331851ad90c5b6 - Init COMPLETE
+host:121161:121297 [2] NCCL INFO Init timings: rank 2 nranks 4 total 0.32 (kernels 0.24, bootstrap 0.02, allgathers 0.01, topo 0.01, graphs 0.00, connections 0.03, rest 0.00)
+host:121161:121296 [1] NCCL INFO ncclCommInitRank comm 0x7fdf24c94600 rank 1 nranks 4 cudaDev 1 nvmlDev 1 busId 2000 commId 0x2331851ad90c5b6 - Init COMPLETE
+host:121161:121296 [1] NCCL INFO Init timings: rank 1 nranks 4 total 0.32 (kernels 0.24, bootstrap 0.03, allgathers 0.01, topo 0.01, graphs 0.00, connections 0.03, rest 0.00)
+host:121161:121295 [0] NCCL INFO ncclCommInitRank comm 0x7fdf24c5ec70 rank 0 nranks 4 cudaDev 0 nvmlDev 0 busId 1000 commId 0x2331851ad90c5b6 - Init COMPLETE
+host:121161:121295 [0] NCCL INFO Init timings: rank 0 nranks 4 total 0.32 (kernels 0.24, bootstrap 0.03, allgathers 0.01, topo 0.01, graphs 0.00, connections 0.03, rest 0.00)
+host:121161:121298 [3] NCCL INFO ncclCommInitRank comm 0x7fdf249c8830 rank 3 nranks 4 cudaDev 3 nvmlDev 3 busId 4000 commId 0x2331851ad90c5b6 - Init COMPLETE
+host:121161:121298 [3] NCCL INFO Init timings: rank 3 nranks 4 total 0.32 (kernels 0.24, bootstrap 0.03, allgathers 0.01, topo 0.01, graphs 0.00, connections 0.03, rest 0.00)
+|/-\ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b1-9fa7a33
+model      : ~/Downloads/Neuroware/NeuroWare/models/qwen2.5-0.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Say exactly: QUADCARDENGINE ONLINE
+QUADCARDENGINE ONLINE
+
+[ Prompt: 563.1 t/s | Generation: 83.3 t/s ]
+
+> RC=$?
+`RC=$?`
+
+[ Prompt: 647.2 t/s | Generation: 85.9 t/s ]
+
+> echo "exit=$RC" | tee -a $LOG
+```bash
+echo "exit=$RC" | tee -a $LOG
+```
+
+[ Prompt: 1146.8 t/s | Generation: 91.2 t/s ]
+
+> echo "=== NCCL route lines ==="
+```bash
+echo "=== NCCL route lines ==="
+```
+
+[ Prompt: 1033.8 t/s | Generation: 91.6 t/s ]
+
+> grep -iE ' via |NCCL INFO (Init|Comm|Setting|Using)|Peer' $LOG | head -30
+```bash
+grep -iE ' via |NCCL INFO (Init|Comm|Setting|Using)|Peer'
+
+[ Prompt: 1789.4 t/s | Generation: 92.2 t/s ]
+
+> echo "=== log tail ==="
+```bash
+echo "=== log tail ==="
+```
+
+[ Prompt: 961.0 t/s | Generation: 87.6 t/s ]
+
+> tail -40 $LOG
+```bash
+tail -40 $LOG
+```
+
+[ Prompt: 779.4 t/s | Generation: 90.3 t/s ]
+
+> 
+
+Exiting...
+host:121161:121200 [0] NCCL INFO comm 0x7fdf24c5ec70 rank 0 nranks 4 cudaDev 0 busId 1000 - Destroy COMPLETE
+host:121161:121200 [3] NCCL INFO comm 0x7fdf249c8830 rank 3 nranks 4 cudaDev 3 busId 4000 - Destroy COMPLETE
+host:121161:121200 [2] NCCL INFO comm 0x7fdf24992ea0 rank 2 nranks 4 cudaDev 2 busId 3000 - Destroy COMPLETE
+host:121161:121200 [1] NCCL INFO comm 0x7fdf24c94600 rank 1 nranks 4 cudaDev 1 busId 2000 - Destroy COMPLETE

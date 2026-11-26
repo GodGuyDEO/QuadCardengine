@@ -1,0 +1,9 @@
+# Local runtime and models — never commit these
+runtime/
+*.gguf
+*.so
+*.so.*
+*.pyc
+__pycache__/
+.pytest_cache/
+*.log.local

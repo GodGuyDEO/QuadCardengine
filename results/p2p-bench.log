@@ -1,0 +1,15 @@
+P2P vs host-staged bandwidth, 256 MiB x 3 reps, driver API v2
+pair        P2P GB/s   host-route GB/s   speedup
+GPU0->GPU1     6.76         3.18           2.13x
+GPU0->GPU2     5.22         3.06           1.70x
+GPU0->GPU3     5.22         3.06           1.71x
+GPU1->GPU0     5.22         3.28           1.59x
+GPU1->GPU2     5.22         3.26           1.60x
+GPU1->GPU3     5.22         3.27           1.60x
+GPU2->GPU0     5.20         3.05           1.71x
+GPU2->GPU1     6.76         3.23           2.09x
+GPU2->GPU3     5.22         3.05           1.71x
+GPU3->GPU0     5.22         3.03           1.72x
+GPU3->GPU1     6.77         3.20           2.11x
+GPU3->GPU2     5.22         3.06           1.71x
+MEAN           5.60         3.14           1.78x
