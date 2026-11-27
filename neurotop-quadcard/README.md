@@ -28,4 +28,18 @@ Notes:
 - `NEUROTOP_LINK_PROBE=0` disables it; `peak` is the session maximum.
 - Verified: 6.33 GB/s on 4x TITAN X Pascal, 3.26 GB/s on 2x RTX 2080 Ti.
 
+### Animated row and connection type
+
+The bottom row scrolls a braille/gradient graph in the same style as the CPU panel:
+
+```
+PCIe P2P            6.33GB/s⢠⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤pk  6.77
+```
+
+The label is driver-verified: `NVLink` from `topo -m`, `SLI HB`/`SLI` from `nvidia-smi -q`
+Bridge Chip type, otherwise `PCIe P2P`; AMD 2+ GPUs report `CrossFire / XConnect`,
+Intel reports `Intel PCIe P2P` (no branded consumer bridge). On the 4x GP102 testbed
+the driver reports `Bridge Chip Type: N/A`, so a physically fitted HB bridge cannot
+be displayed — the tool states `SLI bridge: not reported` rather than guessing.
+
 See `RESULTS.md` for the P2P benchmark that this readout is based on.
